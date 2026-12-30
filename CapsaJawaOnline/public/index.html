@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0c251e"/>
+  <meta name="description" content="Main Capsa Jawa bareng teman. Buat room privat, bagikan link, dan habiskan 13 kartu duluan!"/>
+  <title>CAPSA JAWA — Main Bareng Teman</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Capsa Jawa home"><span class="brand-symbol">♠</span><span><b>CAPSA<span class="brand-em">JAWA</span></b><small>THE CARD CLUB</small></span></a>
+      <div class="header-right"><span class="connection"><i id="statusDot"></i><span id="statusText">Menghubungkan…</span></span><button id="rulesBtn" class="btn-quiet" type="button">📖 Cara main</button></div>
+    </header>
+    <main>
+      <section id="homeView" class="home-view">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ONLINE PRIVATE CARD TABLE</div>
+          <h1>Kartu di tangan.<br><em>Teman di meja.</em></h1>
+          <p>Capsa Jawa versi tongkrongan. Buat meja privat, share kode ke teman, dan banting kartu sampai menang. Nggak perlu akun, nggak pakai taruhan.</p>
+          <div class="hero-pills"><span>♠ 13 kartu</span><span>♣ 2–4 pemain</span><span>♥ Live multiplayer</span></div>
+        </div>
+        <section class="entry-card" aria-label="Masuk permainan">
+          <div class="entry-title"><span>✦</span> Masuk ke meja</div>
+          <label for="nameInput">NAMA PANGGILAN</label>
+          <input id="nameInput" maxlength="18" placeholder="Contoh: Dicky" autocomplete="nickname"/>
+          <button id="createBtn" class="btn btn-primary btn-full" type="button">Buat Room Baru <span>→</span></button>
+          <div class="entry-divider"><span></span> ATAU GABUNG TEMAN <span></span></div>
+          <label for="roomInput">KODE ROOM (6 KARAKTER)</label>
+          <div class="join-line"><input id="roomInput" maxlength="6" placeholder="CONTOH: JAW4A2" autocapitalize="characters"/><button id="joinBtn" class="btn btn-outline" type="button">Gabung</button></div>
+          <small class="entry-note">Gratis • Tanpa login • Bisa main dari HP & laptop</small>
+        </section>
+        <div class="hero-decoration" aria-hidden="true"><div class="fancy-card back card-one">♣</div><div class="fancy-card back card-two">♠</div><div class="fancy-card card-three"><small>A</small><span>♠</span><small>A</small></div></div>
+      </section>
+      <section id="roomView" class="room-view hidden">
+        <div class="room-meta"><div><span class="room-label">PRIVATE TABLE</span><div class="room-id"><span id="roomCodeLabel">------</span><button id="copyBtn" title="Salin link room" class="mini-icon" type="button">🔗</button></div></div><div class="room-actions"><span id="roundText">ROOM LOBBY</span><button id="leaveBtn" class="btn-quiet outlined" type="button">Keluar</button></div></div>
+        <div id="lobbyView" class="lobby-view">
+          <div class="lobby-head"><span class="mini-eyebrow">PLAYERS ASSEMBLING</span><h2>Meja sudah siap.<br><em>Tinggal temanmu.</em></h2><p>Share link room, tunggu yang lain masuk. Minimal 2 orang untuk mulai.</p></div>
+          <div id="lobbySeats" class="seat-grid"></div>
+          <div class="lobby-buttons"><button id="inviteBtn" class="btn btn-outline">🔗 Bagikan Link Room</button><button id="startBtn" class="btn btn-primary">Mulai Main <span>→</span></button></div>
+          <p id="lobbyNotice" class="muted-center"></p>
+        </div>
+        <div id="gameView" class="game-view hidden">
+          <div class="game-columns">
+            <section class="game-board" aria-label="Meja kartu">
+              <div class="felt">
+                <div class="felt-ornament">♠ ♣ ♥ ♦</div>
+                <div class="player-row" id="playersRow"></div>
+                <div class="center-area">
+                  <div id="pileCaption" class="pile-caption">MENUNGGU KARTU</div>
+                  <div id="pileCards" class="pile-cards"><span class="pile-empty">Kartu pertama siap dibanting…</span></div>
+                  <div id="pileInfo" class="pile-info"></div>
+                </div>
+                <div class="turn-alert" id="turnAlert">Menunggu giliran…</div>
+              </div>
+              <div class="hand-panel">
+                <div class="hand-head"><div><span class="mini-eyebrow">YOUR HAND</span><h3>Kartumu <span id="handCount">(13)</span></h3></div><div class="hand-tools"><button id="sortRankBtn" class="mini-toggle selected" type="button">Urut angka</button><button id="sortSuitBtn" class="mini-toggle" type="button">Urut lambang</button><button id="hintBtn" class="mini-toggle" type="button">💡 Hint</button></div></div>
+                <div class="hand-scroller"><div id="handCards" class="hand-cards"></div></div>
+                <div class="action-bar"><div id="selectionInfo" class="selection-info">Pilih kartu untuk dimainkan</div><div class="action-buttons"><button id="clearBtn" class="btn btn-plain" type="button">Batal Pilih</button><button id="passBtn" class="btn btn-outline" type="button">PASS</button><button id="playBtn" class="btn btn-primary" type="button">BANTING! ♠</button></div></div>
+              </div>
+            </section>
+            <aside class="sidebar"><div class="side-title"><span>LIVE ROOM</span><span class="live-dot"></span></div><div class="sidebar-sub">Riwayat permainan & chat tongkrongan</div><div id="activityLog" class="activity-log" aria-live="polite"></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="170" placeholder="Ngegas dikit… 💬" aria-label="Pesan chat"/><button class="mini-icon send" type="submit" title="Kirim chat">➤</button></form><div class="sidebar-foot">♥  Main seru, tanpa uang taruhan.</div></aside>
+          </div>
+        </div>
+        <div id="finishedView" class="finished-view hidden"><div class="trophy">🏆</div><span class="mini-eyebrow">GAME OVER</span><h2 id="winnerHeadline">Kita punya pemenang!</h2><p id="winnerText"></p><div id="scoreboard"></div><div class="finish-actions"><button id="againBtn" class="btn btn-primary" type="button">Main Lagi ↗</button><button id="resetBtn" class="btn btn-outline" type="button">Balik ke Lobby</button></div></div>
+      </section>
+    </main>
+    <footer class="page-footer"><span>© CAPSA JAWA CLUB — MADE FOR THE GENG</span><span>NO REAL MONEY · JUST BRAGGING RIGHTS</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="rulesDialog" class="rules-dialog"><div class="dialog-head"><h2>Aturan Meja ♠</h2><button id="closeRulesBtn" class="mini-icon" type="button">✕</button></div><p>Ini versi dasar Capsa Jawa/Poker Jawa untuk main santai. Aturan tiap tongkrongan bisa berbeda.</p><div class="rule-stack"><div><b>01 — Tujuan</b><p>Habiskan 13 kartu lebih dulu. Kartu 3♦ wajib ikut di langkah pertama.</p></div><div><b>02 — Urutan</b><p>3, 4, 5, 6, 7, 8, 9, 10, J, Q, K, A, 2. Lambang ♦ &lt; ♣ &lt; ♥ &lt; ♠.</p></div><div><b>03 — Kombinasi</b><p>Single (1), Double (2), Tris/Color (3), Brother (4), Paket (5), Big Brother (6). Paket dari rendah ke tinggi: Straight, Flush, Full House, Four of a Kind, Straight Flush.</p></div><div><b>04 — Banting & Pass</b><p>Ikuti jumlah kartu yang sama dan kalahkan kombinasi sebelumnya. Kalau pass, tunggu trik selesai. Semua lawan pass = meja dibersihkan.</p></div><div><b>05 — Variasi</b><p>Mode ini belum memakai bom lintas-kombinasi, sistem ceria, penalti, atau pertaruhan. Cocok untuk permainan privat kasual.</p></div></div><button id="dialogPlayBtn" class="btn btn-primary btn-full">Siap Main!</button></dialog>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/rules.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
